@@ -6,6 +6,7 @@ DPSettings.setup({
 theme:{bg:'#fff3e2',text:'#331f14',accent:'#2196c8',accentText:'#ffffff',line:'#331f14',off:'#cdb9a4'},
 rows:[
 {tab:'sound',type:'range',label:'효과음',min:0,max:10,step:1,format:v=>v*10+'%',get:()=>SET.vol,set:v=>{SET.vol=v;putSave()},done:()=>sfx('pick')},
+DPFX.row,
 setChoice('screen','글자 크기','fsize',[[.9,'작게'],[1,'보통'],[1.15,'크게'],[1.3,'최대']]),
 setChoice('screen','글꼴','font',[['noto','고딕'],['sys','시스템'],['round','둥근체']]),
 setSwitch('screen','화면 흔들림','shake'),

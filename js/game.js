@@ -78,6 +78,8 @@ function buildBg(rm){
     x.fillStyle='rgba(0,0,0,0.28)';x.fillRect(T,T,RW-T*2,3);x.fillRect(T,T,3,RH-T*2);
     const vg=x.createRadialGradient(RW/2,RH/2,40,RW/2,RH/2,140);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,0.32)');x.fillStyle=vg;x.fillRect(T,T,RW-T*2,RH-T*2);
   }
+  const aoS=(q,r)=>q<1||r<1||q>COLS-2||r>ROWS-2||rm.tiles[r*COLS+q]===1;
+  for(let r=1;r<ROWS-1;r++)for(let q=1;q<COLS-1;q++)if(rm.tiles[r*COLS+q]!==1){const m=DPFX.aoMask(aoS,q,r);if(m)x.drawImage(DPFX.ao(m),q*T,r*T,T,T);}
   for(let r=1;r<ROWS-1;r++)for(let q=1;q<COLS-1;q++){
     const v=rm.tiles[r*COLS+q],px=q*T,py=r*T;
     if(v===1)x.drawImage(SP.rock.c,px,py+1,SP.rock.w,SP.rock.h);

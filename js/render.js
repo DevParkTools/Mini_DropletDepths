@@ -114,12 +114,24 @@ function drawDark(){
   mg.fillStyle=gr;mg.fillRect(0,0,RW,RH);
   g.drawImage(mask,0,0,RW,RH);
 }
+const plR=new DPFX.Ribbon(16);
+let cofF=null;
+function drawPools(){
+  if(!DPFX.on)return;
+  if(!cofF)cofF=DPFX.flow(['#1c0d06','#4a2612','#8a5128','#e0b07a'],64,12);
+  const im=cofF[(frame>>3)%12];
+  for(let r=1;r<ROWS-1;r++)for(let q=1;q<COLS-1;q++)if(cur.tiles[r*COLS+q]===6){
+    g.drawImage(im,(q&3)*16,(r&3)*16,16,16,q*T+1,r*T+2,T-2,T-3);
+    const m=DPFX.aoMask((a,b)=>cur.tiles[b*COLS+a]!==6,q,r);if(m)g.drawImage(DPFX.ao(m),q*T,r*T,T,T);
+  }
+}
 function drawWorld(){
   if(!glowG)mkGlow();
   let sx=0,sy=0;
   if(shake>0.5&&SET.shake){sx=Math.round((Math.random()-0.5)*shake);sy=Math.round((Math.random()-0.5)*shake);}
   setLog(sx,HUD+sy);
   g.drawImage(cur.bg,0,0,RW,RH);
+  drawPools();
   g.drawImage(cur.dec,0,0,RW,RH);
   if(cur.mut&&MUTT[cur.mut]){g.fillStyle=MUTT[cur.mut];g.fillRect(T,T,RW-T*2,RH-T*2);}
   drawDoors();
@@ -127,17 +139,20 @@ function drawWorld(){
   for(let i=0;i<bombs.length;i++){const b=bombs[i];if(b.a)dspr(SP.bombW,b.x,b.y,b.t<35&&((b.t>>2)&1),1,1);}
   for(let i=0;i<enemies.length;i++)drawEnemy(enemies[i]);
   if(glowG){g.globalCompositeOperation='lighter';g.save();g.translate(P.x,P.y);g.fillStyle=glowG;g.fillRect(-48,-48,96,96);g.restore();g.globalCompositeOperation='source-over';}
+  if(state==='play'){if(Math.abs(P.vx)+Math.abs(P.vy)>.25)plR.push(P.x,P.y+2,40);else plR.fade();}
+  plR.draw(g,0,0,8*(P.sz||1),'#7fd0ff',.3);
   drawPlayer();
   for(let i=0;i<P.orb;i++)dspr(SP.orb,orbX[i],orbY[i],false,1,1);
   for(let i=0;i<tears.length;i++){
     const t=tears[i];if(!t.a)continue;
     const f=t.life<8?Math.max(0.4,t.life/8):1,z=6*(t.life/t.ml);
     shad(t.x,t.y+3.5,3.5*t.sz);
+    DPFX.streak(g,t.x,t.y-z,t.vx,t.vy,15*t.sz,6*t.sz*f,'#8fdcff',.7);
     dspr(TS[t.k],t.x-t.vx*1.4,t.y-z-t.vy*1.4,false,t.sz*f*0.6,t.sz*f*0.6,0.3);
     dspr(TS[t.k],t.x,t.y-z,false,t.sz*f,t.sz*f);
   }
   if(cur.mut==='dark')drawDark();
-  for(let i=0;i<ebs.length;i++){const b=ebs[i];if(b.a)dspr(EBS,b.x,b.y,false,b.sz,b.sz);}
+  for(let i=0;i<ebs.length;i++){const b=ebs[i];if(b.a)DPFX.streak(g,b.x,b.y,b.vx,b.vy,12*b.sz,6*b.sz,'#ff8a5a',.6);if(b.a)dspr(EBS,b.x,b.y,false,b.sz,b.sz);}
   drawParts();
   if(intro>0){
     g.fillStyle='rgba(0,0,0,0.65)';g.fillRect(-4,-4,RW+8,RH+8);
@@ -229,6 +244,8 @@ function drawGame(){
   ctx.save();
   ctx.beginPath();ctx.rect(OX,OY,LW*S,LH*S);ctx.clip();
   drawWorld();
+  if(SET.shake)DPFX.rise(shake,9,14,P.x/RW,(HUD+P.y)/LH);
+  DPFX.radial(ctx,cv,Math.round(OX*DPR),Math.round(OY*DPR),Math.round(LW*S*DPR),Math.round(LH*S*DPR));
   setLog(0,0);drawHUD();
   drawFx();
   ctx.restore();
