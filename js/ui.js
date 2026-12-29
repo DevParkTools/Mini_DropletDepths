@@ -121,7 +121,7 @@ function scrTitle(){
   btn(cx0-bw0/2,y0,bw0,bh0,'커피머신 탈출',()=>{autoFS();setState('slots');},{fs:UFS*1.4,col:'#2196c8',bd:'#bff0ff',ic:'play',ict:'#fff',glow:true});
   btn(cx0-bw0/2,y0+bh0+gp0,bw0,sh0,'온라인 대전',()=>Match.open(),{ic:'sword',ict:'#fff',fs:UFS*1.1,col:'#a8481f',bd:'#ffc48a'});
   btn(cx0-bw0/2,y0+bh0+gp0*2+sh0,hw0,sh0,'설정',()=>{setFrom='title';setState('set');},{ic:'gear',ict:'#ffe6c4',fs:UFS*.95,col:'#5a2f1a'});
-  btn(cx0-bw0/2+hw0+gp0,y0+bh0+gp0*2+sh0,hw0,sh0,'전체화면',()=>toggleFull(),{ic:'full',ict:'#ffe6c4',fs:UFS*.95,col:'#5a2f1a'});
+  btn(cx0-bw0/2+hw0+gp0,y0+bh0+gp0*2+sh0,hw0,sh0,DPRotate.can?'화면 회전':'전체화면',()=>DPRotate.can?DPRotate.toggle():toggleFull(),{ic:'full',ict:'#ffe6c4',fs:UFS*.95,col:'#5a2f1a'});
   return;
   uiBg();
   const land=W>H*1.25,m=Math.min(W,H);
@@ -262,7 +262,8 @@ function setRows(){
   rows.push({lab:'화면 품질(해상도)',key:'quality',opts:[['low','낮음'],['auto','자동'],['high','최대']]});
   rows.push({lab:'화면 흔들림',key:'shake',opts:[[true,'켜짐'],[false,'꺼짐']]});
   rows.push({lab:'피해량 숫자',key:'dmgnum',opts:[[true,'켜짐'],[false,'꺼짐']]});
-  rows.push({lab:'전체 화면',act:'full',label:'전체 화면 전환'});
+  rows.push({lab:'전체 화면',act:toggleFull,label:'전체 화면 전환'});
+  if(DPRotate.can)rows.push({lab:'화면 회전',act:()=>DPRotate.toggle(),label:DPRotate.on?'켜짐':'꺼짐'});
   rows.push({lab:'시작 시 자동 전체화면 (모바일)',key:'afs',opts:[[true,'켜짐'],[false,'꺼짐']]});
   rows.push({sec:'조작',ic:'pad'});
   rows.push({lab:'화면 조이스틱/버튼',key:'ctrl',opts:[['auto','자동'],['on','항상 표시'],['off','숨김']]});
@@ -298,7 +299,7 @@ function scrSet(){
     T2(r.lab,cx+UFS*0.3,y+UFS*0.7,UFS*0.95,'#fcf0e9','left');y+=UFS*1.6;
     const bh=UFS*2.7;
     if(r.act){
-      btn(cx,y,cw,bh,r.label,()=>toggleFull(),{area:a,ic:'full',ict:'#cfe8ff'});
+      btn(cx,y,cw,bh,r.label,r.act,{area:a,ic:'full',ict:'#cfe8ff'});
     }else{
       const n=r.opts.length,bw=(cw-(n-1)*UFS*0.5)/n;
       for(let i=0;i<n;i++){
