@@ -116,11 +116,12 @@ function logoT(str,x,y,sz,col){
   ctx.fillStyle=col;ctx.fillText(str,x,y);
 }
 function scrTitle(){
-  const lnd=W>H*1.1,cx0=lnd?W*.74:W/2,bw0=Math.min(W*(lnd?.42:.84),400),bh0=UFS*3.7,gp0=UFS*.7,sh0=UFS*2.9,y0=H-SA.b-bh0-gp0-sh0-(lnd?H*.06:UFS*1.6),hw0=(bw0-gp0)/2;
+  const lnd=W>H*1.1,cx0=lnd?W*.74:W/2,bw0=Math.min(W*(lnd?.42:.84),400),bh0=UFS*3.7,gp0=UFS*.7,sh0=UFS*2.9,y0=H-SA.b-bh0-gp0*2-sh0*2-(lnd?H*.06:UFS*1.6),hw0=(bw0-gp0)/2;
   KV.draw(ctx,W,H,frame/60,y0-UFS*.6,SA.t);
   btn(cx0-bw0/2,y0,bw0,bh0,'커피머신 탈출',()=>{autoFS();setState('slots');},{fs:UFS*1.4,col:'#2196c8',bd:'#bff0ff',ic:'play',ict:'#fff',glow:true});
-  btn(cx0-bw0/2,y0+bh0+gp0,hw0,sh0,'설정',()=>{setFrom='title';setState('set');},{ic:'gear',ict:'#ffe6c4',fs:UFS*.95,col:'#5a2f1a'});
-  btn(cx0-bw0/2+hw0+gp0,y0+bh0+gp0,hw0,sh0,'전체화면',()=>toggleFull(),{ic:'full',ict:'#ffe6c4',fs:UFS*.95,col:'#5a2f1a'});
+  btn(cx0-bw0/2,y0+bh0+gp0,bw0,sh0,'온라인 대전',()=>Match.open(),{ic:'sword',ict:'#fff',fs:UFS*1.1,col:'#a8481f',bd:'#ffc48a'});
+  btn(cx0-bw0/2,y0+bh0+gp0*2+sh0,hw0,sh0,'설정',()=>{setFrom='title';setState('set');},{ic:'gear',ict:'#ffe6c4',fs:UFS*.95,col:'#5a2f1a'});
+  btn(cx0-bw0/2+hw0+gp0,y0+bh0+gp0*2+sh0,hw0,sh0,'전체화면',()=>toggleFull(),{ic:'full',ict:'#ffe6c4',fs:UFS*.95,col:'#5a2f1a'});
   return;
   uiBg();
   const land=W>H*1.25,m=Math.min(W,H);
