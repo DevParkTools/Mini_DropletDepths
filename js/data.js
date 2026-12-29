@@ -1,6 +1,5 @@
 const LW=240,LH=168,HUD=24,RW=240,RH=144,T=16,COLS=15,ROWS=9,GN=7,K=4,R=4;
 const FAMS={noto:'"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","NanumGothic","Noto Sans CJK KR",sans-serif',sys:'"Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK KR","Segoe UI",system-ui,sans-serif',round:'"Jua","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif'};
-const QCAP={auto:3,high:4,low:1.5};
 const STORE='dd_v3';
 const colCache={};
 const PK={k:'#2d221b',s:'#ffe0b8',w:'#ffffff',b:'#5cc8ff',m:'#8a3040',c:'#eda77e'};

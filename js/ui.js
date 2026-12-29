@@ -120,7 +120,7 @@ function scrTitle(){
   KV.draw(ctx,W,H,frame/60,y0-UFS*.6,SA.t);
   btn(cx0-bw0/2,y0,bw0,bh0,'커피머신 탈출',()=>{autoFS();setState('slots');},{fs:UFS*1.4,col:'#2196c8',bd:'#bff0ff',ic:'play',ict:'#fff',glow:true});
   btn(cx0-bw0/2,y0+bh0+gp0,bw0,sh0,'온라인 대전',()=>Match.open(),{ic:'sword',ict:'#fff',fs:UFS*1.1,col:'#a8481f',bd:'#ffc48a'});
-  btn(cx0-bw0/2,y0+bh0+gp0*2+sh0,hw0,sh0,'설정',()=>{setFrom='title';setState('set');},{ic:'gear',ict:'#ffe6c4',fs:UFS*.95,col:'#5a2f1a'});
+  btn(cx0-bw0/2,y0+bh0+gp0*2+sh0,hw0,sh0,'설정',()=>DPSettings.open(),{ic:'gear',ict:'#ffe6c4',fs:UFS*.95,col:'#5a2f1a'});
   btn(cx0-bw0/2+hw0+gp0,y0+bh0+gp0*2+sh0,hw0,sh0,DPRotate.can?'화면 회전':'전체화면',()=>DPRotate.can?DPRotate.toggle():toggleFull(),{ic:'full',ict:'#ffe6c4',fs:UFS*.95,col:'#5a2f1a'});
   return;
   uiBg();
@@ -146,7 +146,7 @@ function scrTitle(){
   const by=hy+hs*0.62+UFS*0.6;
   btn(cxR-bw/2,by,bw,bh,'커피머신 탈출',()=>{autoFS();setState('slots');},{fs:UFS*1.45,col:'#2f9a5e',bd:'#8af0b0',ic:'play',ict:'#fff',glow:true});
   const hw=(bw-gap)/2;
-  btn(cxR-bw/2,by+bh+gap,hw,sh,'설정',()=>{setFrom='title';setState('set');},{ic:'gear',ict:'#cfe8ff',fs:UFS*0.95});
+  btn(cxR-bw/2,by+bh+gap,hw,sh,'설정',()=>DPSettings.open(),{ic:'gear',ict:'#cfe8ff',fs:UFS*0.95});
   btn(cxR-bw/2+hw+gap,by+bh+gap,hw,sh,'전체화면',()=>toggleFull(),{ic:'full',ict:'#cfe8ff',fs:UFS*0.95});
   T2(touchUI?'화면을 눌러 시작':'Enter로 시작',cxR,H-UFS*1.1-SA.b,UFS*0.85,'rgba(244,224,211,'+(0.5+0.4*Math.sin(frame*0.08))+')','center');
   T2('v2.4',W-8-SA.r,H-8-SA.b,UFS*0.7,'rgba(226,203,190,0.5)','right');
@@ -181,7 +181,7 @@ function scrHub(){
     btn(px,y,cw,bh,'새 탈출',()=>{pendMode='normal';selChar=SAVE.ch||0;selDiff=SET.diff;setState('char');},{area:a,ic:'sword',col:'#2f9a5e',bd:'#8af0b0',ict:'#fff',fs:UFS*1.4,glow:true});y+=bh+UFS*0.8;
   }
   const cols=cw>=480?3:2,gp=UFS*0.6,tw=(cw-gp*(cols-1))/cols,th=UFS*5.2;
-  const tl=[['오늘의 도전',ds,'cal',()=>{pendMode='daily';selChar=SAVE.ch||0;selDiff=SET.diff;setState('char');}],['영구 강화',SAVE.sh>=25?'구매 가능':'','up',()=>setState('meta')],['도감',SAVE.dex.length+'/'+DEXN,'book',()=>setState('dex')],['설정','','gear',()=>{setFrom='hub';setState('set');}],['도움말','','help',()=>setState('help')],['컵 변경','','door',()=>setState('slots')]];
+  const tl=[['오늘의 도전',ds,'cal',()=>{pendMode='daily';selChar=SAVE.ch||0;selDiff=SET.diff;setState('char');}],['영구 강화',SAVE.sh>=25?'구매 가능':'','up',()=>setState('meta')],['도감',SAVE.dex.length+'/'+DEXN,'book',()=>setState('dex')],['설정','','gear',()=>DPSettings.open()],['도움말','','help',()=>setState('help')],['컵 변경','','door',()=>setState('slots')]];
   for(let i=0;i<tl.length;i++){const c=i%cols,r=(i/cols)|0,tx=px+c*(tw+gp),ty=y+r*(th+gp);tile(tx,ty,tw,th,tl[i][0],tl[i][1],tl[i][2],tl[i][3],a);if(i===1&&SAVE.sh>=25&&ty+th>a.vy&&ty<a.vy+a.vh){const bx=tx+tw-UFS*1.1,by=ty+UFS*1.1,pu=1+Math.sin(frame*0.15)*0.12;ctx.fillStyle='#ff4a6a';ctx.beginPath();ctx.arc(bx,by,UFS*0.85*pu,0,6.2832);ctx.fill();T2('!',bx,by,UFS*1.0,'#fff','center','900');}}
   y+=Math.ceil(tl.length/cols)*(th+gp);
   send(a,y-(top-a.y)+6);
@@ -252,30 +252,6 @@ function scrDex(){
   T2(found?inf.n:'???',cx+UFS,py+dh*0.3,UFS*1.15,found?'#ffe8a0':'#a38f83','left','900');
   T2(found?inf.d:'아직 발견하지 못했습니다',cx+UFS,py+dh*0.68,UFS*0.88,'#ebd8cd','left');
 }
-function setRows(){
-  const rows=[];
-  rows.push({sec:'소리',ic:'sound'});
-  rows.push({lab:'효과음 볼륨',key:'vol',opts:[[0,'끔'],[3,'작게'],[6,'보통'],[10,'크게']]});
-  rows.push({sec:'화면',ic:'eye'});
-  rows.push({lab:'글꼴',key:'font',opts:[['noto','기본 고딕'],['sys','시스템'],['round','둥근체']]});
-  rows.push({lab:'글자 크기',key:'fsize',opts:[[0.9,'작게'],[1,'보통'],[1.15,'크게'],[1.3,'아주 크게']]});
-  rows.push({lab:'화면 품질(해상도)',key:'quality',opts:[['low','낮음'],['auto','자동'],['high','최대']]});
-  rows.push({lab:'화면 흔들림',key:'shake',opts:[[true,'켜짐'],[false,'꺼짐']]});
-  rows.push({lab:'피해량 숫자',key:'dmgnum',opts:[[true,'켜짐'],[false,'꺼짐']]});
-  rows.push({lab:'전체 화면',act:toggleFull,label:'전체 화면 전환'});
-  if(DPRotate.can)rows.push({lab:'화면 회전',act:()=>DPRotate.toggle(),label:DPRotate.on?'켜짐':'꺼짐'});
-  rows.push({lab:'시작 시 자동 전체화면 (모바일)',key:'afs',opts:[[true,'켜짐'],[false,'꺼짐']]});
-  rows.push({sec:'조작',ic:'pad'});
-  rows.push({lab:'화면 조이스틱/버튼',key:'ctrl',opts:[['auto','자동'],['on','항상 표시'],['off','숨김']]});
-  rows.push({lab:'조이스틱 크기',key:'csize',opts:[[0.8,'작게'],[1,'보통'],[1.25,'크게'],[1.5,'아주 크게']]});
-  rows.push({lab:'키보드 조작',key:'kbm',opts:[['classic','WASD 이동 · 방향키 발사'],['all','WASD·방향키 이동 · 마우스/IJKL 발사']]});
-  rows.push({lab:'조준 보조 (터치)',key:'aa',opts:[['off','끔'],['low','약'],['high','강']]});
-  rows.push({lab:'좌우 반전 (왼쪽=발사)',key:'swap',opts:[[false,'기본'],[true,'반전']]});
-  rows.push({lab:'진동',key:'vib',opts:[[true,'켜짐'],[false,'꺼짐']]});
-  rows.push({sec:'게임',ic:'sword'});
-  rows.push({lab:'기본 난이도',key:'diff',opts:[[0,'쉬움'],[1,'보통'],[2,'어려움']]});
-  return rows;
-}
 function setOpt(key,v){
   SET[key]=v;putSave();
   if(key==='font'||key==='fsize'||key==='quality'||key==='ctrl'||key==='csize'){loadFonts();resize();}
@@ -286,30 +262,6 @@ function toggleFull(){
     if(document.fullscreenElement){document.exitFullscreen();}
     else{const de=document.documentElement,f=de.requestFullscreen||de.webkitRequestFullscreen;if(f){const r=f.call(de,{navigationUI:'hide'});if(r&&r.catch)r.catch(()=>{});}}
   }catch(e){}
-}
-function scrSet(){
-  uiBg();
-  const hh=header('설정',()=>{setState(setFrom==='pause'?'pause':setFrom);});
-  const cb=colBox(),cx=cb[0],cw=cb[1],a=sc.set,top=hh+4;
-  sbegin(a,cx-4,top,cw+8,H-top-4);
-  const rows=setRows();
-  let y=top-a.y+4;
-  for(const r of rows){
-    if(r.sec){y+=UFS*0.6;ico(r.ic,cx+UFS*1.0,y+UFS*0.8,UFS*1.3,'#ffe080');T2(r.sec,cx+UFS*2.0,y+UFS*0.8,UFS*1.15,'#ffe080','left','900');y+=UFS*1.9;continue;}
-    T2(r.lab,cx+UFS*0.3,y+UFS*0.7,UFS*0.95,'#fcf0e9','left');y+=UFS*1.6;
-    const bh=UFS*2.7;
-    if(r.act){
-      btn(cx,y,cw,bh,r.label,r.act,{area:a,ic:'full',ict:'#cfe8ff'});
-    }else{
-      const n=r.opts.length,bw=(cw-(n-1)*UFS*0.5)/n;
-      for(let i=0;i<n;i++){
-        const o=r.opts[i];
-        btn(cx+i*(bw+UFS*0.5),y,bw,bh,o[1],()=>setOpt(r.key,o[0]),{area:a,sel:SET[r.key]===o[0],fs:UFS*0.9});
-      }
-    }
-    y+=bh+UFS*0.9;
-  }
-  send(a,y-(top-a.y)+6);
 }
 function scrHelp(){
   uiBg();
@@ -366,5 +318,5 @@ function drawTips(){
   tipT++;
   const y=OY+HUD*S+UFS*0.6;
   if(tipClear){if(tipT<420)tipPill([['door','문이 열렸습니다']],y);return;}
-  if(tipT>120&&tipT<720)tipPill(touchUI?[['move','왼쪽 = 이동'],['aim','오른쪽 = 발사']]:[['move','WASD = 이동'],['aim',SET.kbm==='all'?'마우스 = 발사':'방향키 = 발사']],y);
+  if(tipT>120&&tipT<720&&!Match.playing)tipPill(touchUI?[['move','왼쪽 = 이동'],['aim','오른쪽 = 발사']]:[['move','WASD = 이동'],['aim',SET.kbm==='all'?'마우스 = 발사':'방향키 = 발사']],y);
 }

@@ -1,5 +1,5 @@
 function resize(){
-  DPR=Math.min(window.devicePixelRatio||1,QCAP[SET.quality]||3);
+  DPR=DPQuality.ratio;
   measureSA();W=window.innerWidth;H=window.innerHeight;
   cv.width=Math.floor(W*DPR);cv.height=Math.floor(H*DPR);
   portrait=H>W;
@@ -269,7 +269,7 @@ function render(){
     drawGame();
     overlay('잠시 식히는 중','#cfe8ff',ovLines,[
       {l:'계속하기',ic:'play',fn:()=>{setState('play');},col:'#2a6a4a'},
-      {l:'설정',ic:'gear',fn:()=>{setFrom='pause';setState('set');}},
+      {l:'설정',ic:'gear',fn:()=>DPSettings.open()},
       {l:'도움말',ic:'help',fn:()=>{setFrom='pause';setState('help');}},
       {l:'타이틀로',ic:'door',fn:goHubFromRun}
     ],false);
@@ -285,7 +285,6 @@ function render(){
   else if(state==='char')scrChar();
   else if(state==='meta')scrMeta();
   else if(state==='dex')scrDex();
-  else if(state==='set')scrSet();
   else if(state==='help')scrHelp();
   setScr();
   if(focusInit&&hits.length){focusInit=false;if(bkI>=0&&focusI===bkI&&hits.length>1)focusI=(bkI+1)%hits.length;}
